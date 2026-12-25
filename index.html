@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Cooper's Christmas Special</title>
-<meta name="claude:search" content="A Christmas gift page for Cooper with four small games: snowy mini golf, Texas Hold'em poker against Santa, mate-in-two chess puzzles, and a driving game about keeping to the speed limit. Each win pours a flavor into a slushie cup, and a full cup opens a note. Plays carols on bells. Raspberry dusk sky, snow and a bright green putting course.">
+<meta name="claude:search" content="A Christmas gift page for Cooper with four small games: snowy mini golf, Texas Hold'em poker against Santa, mate-in-two chess puzzles, and a driving game about keeping to the speed limit. Each win pours a flavor into a slushie cup, and a full cup opens a note. A menu picks from four carols played on bells. Raspberry dusk sky, snow and a bright green putting course.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -24,6 +24,7 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 #hills{display:block;width:100%;height:120px;margin-bottom:-1px}
 #golf{background:#fff;color:var(--ink);padding:0 16px 34px}
 #course{display:block;width:100%;max-width:440px;margin:auto;border-radius:26px;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gp{max-width:440px;margin:0 auto;padding:14px 0 16px;font-weight:700}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:440px;margin:0 auto}
 .row .say{margin:12px 0}
 </style>
@@ -36,6 +37,7 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 <g id="pines"></g>
 <path d="M0 104Q180 70 400 98T800 92V120H0Z" fill="#fff"/></svg>
 <div id="golf">
+<p class="gp">Three holes of golf. No mulligans, unless you're giving them to me.</p>
 <canvas id="course" tabindex="0" role="img" aria-label="Mini golf hole. Drag back from the ball and let go to putt, or use the arrow keys to aim and Enter to putt."></canvas>
 <div class="row"><div class="say" id="gsay" aria-live="polite">Pull back from the ball, then let go.</div><button id="gre">Restart</button></div>
 </div></header>
@@ -49,7 +51,7 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 .card.e{background:#b3122e;box-shadow:none;border:2px dashed #ff9aa8}.card.f{display:grid;place-content:center;text-align:center}
 </style>
 <section id="poker"><div class="in"><h2>Beat Santa at poker</h2>
-<p>Texas Hold'em. You each get two cards and share five on the table. Take all of Santa's chips to win.</p>
+<p>All those hours at Potto had better pay off. It's Texas Hold'em, and you win by taking all of Santa's chips. Losing to a man in a velvet suit would be hard to explain.</p>
 <h3 id="sh">Santa</h3><div class="hand" id="santa"></div>
 <h3 id="th">Table</h3><div class="hand" id="table"></div>
 <h3 id="yh">You</h3><div class="hand" id="you"></div>
@@ -64,7 +66,7 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 #board button:focus-visible{outline-offset:-4px}
 </style>
 <section id="chess"><div class="in"><h2>Find the checkmate</h2>
-<p>Three mate-in-two puzzles. You're white, and it's your move.</p>
+<p><b>nineeight98</b>, once you cross 800 you may officially challenge <b>deathnote420</b>. Until then, here's your homework: three mate-in-two puzzles. You're white, and it's your move.</p>
 <div id="board"></div><div class="say" id="csay" aria-live="polite"></div><button id="hint">Show a hint</button></div></section>
 
 <style>
@@ -84,9 +86,10 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 #slush p{margin-inline:auto}#cup{width:min(270px,72vw);display:block;margin:auto}
 .lay{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.4s ease-out}.lay.on{transform:none}
 #note{background:#fff;color:var(--ink);border-radius:20px;padding:26px 24px;margin-top:22px;font-size:20px;text-align:left}
-#note h2{font-size:32px}#note p{margin-bottom:0}
+#note h2{font-size:32px}#note p{margin:10px 0 0}
 #bar{position:fixed;inset:auto 0 0;background:#34102d;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
-#bar button{background:#fff;color:var(--ink);padding:8px 16px}#bar a{color:#fff;font-weight:800;padding:12px 8px}
+#bar button{background:#fff;color:var(--ink);padding:8px 16px}#bar a{color:#fff;font-weight:800;padding:12px 4px}#bar *{font-size:15px;white-space:nowrap}
+#songs{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(320px,calc(100vw - 32px));background:#34102d;border-radius:20px;padding:12px;display:grid;gap:8px;box-shadow:0 8px 0 #1c0718}#songs[hidden]{display:none}#songs button{width:100%;text-align:left}#songs .now{background:#ffc93c}#songs .stop{background:var(--red);color:#fff}#bar button{padding:8px 13px}
 </style>
 <section id="slush"><div class="in"><h2>Your slushie</h2><p id="ssay" aria-live="polite"></p>
 <svg id="cup" viewBox="0 0 240 330" role="img" aria-label="Slushie cup that fills as you win">
@@ -102,9 +105,9 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-off
 <path class="lay" id="dome" d="M48 98Q52 40 96 52Q124 22 148 52Q190 44 192 98Z" fill="#ffc266"/>
 <rect x="36" y="92" width="168" height="15" rx="7" fill="#fff"/></svg>
 <button id="sip" disabled>Take a sip</button>
-<div id="note" hidden><h2>Merry Christmas, Cooper</h2><p>You beat the course, Santa and the chessboard, and you even drove the speed limit, so this slushie is all yours. I'm so grateful for you, and for the way you take care of me. It means more to me than you know. Thank you for being you.</p></div>
+<div id="note" hidden><h2>Merry Christmas, Cooper</h2><p>You beat Santa, survived my chess homework and drove the whole way under 96. Proud of you. Enjoy the slushie.</p><p>Also, thank you for taking care of me. It means a lot, and I'm really grateful for you.</p></div>
 </div></section>
-<div id="bar"><button id="music">Play carols</button><a href="#slush" id="count">Slushie 0 of 4</a></div>
+<div id="bar"><div id="songs" hidden></div><button id="music" aria-expanded="false" aria-controls="songs">Pick a carol</button><a href="#slush" id="count">Slushie 0 of 4</a></div>
 
 <script>
 {
@@ -117,7 +120,7 @@ let won=[0,0,0,0];try{const s=JSON.parse(localStorage.getItem('cooper-open'));if
 const names=['lime from golf','cherry from poker','blue raspberry from chess','mango from driving'];
 function pour(i){if(i>=0){won[i]=1;try{localStorage.setItem('cooper-open',JSON.stringify(won))}catch{}}
  won.forEach((w,k)=>$('l'+k).classList.toggle('on',!!w));
- const n=won.filter(Boolean).length;$('dome').classList.toggle('on',n===4);$('count').textContent=n===4?'Your slushie is ready':`Slushie ${n} of 4`;
+ const n=won.filter(Boolean).length;$('dome').classList.toggle('on',n===4);$('count').textContent=n===4?'Slushie ready':`Slushie ${n} of 4`;
  $('sip').disabled=n<4;$('ssay').textContent=n===4?'All four flavors are in. Take a sip.':'Still to pour: '+names.filter((_,k)=>!won[k]).join(', ')+'.'}
 $('sip').onclick=()=>{$('note').hidden=false;$('note').scrollIntoView({block:'center',behavior:'smooth'})};pour(-1);
 
@@ -270,17 +273,34 @@ const rd=new ResizeObserver(fit);rd.observe(rc);document.fonts?.ready.then(()=>s
 
 /* carols: note+octave:beats */
 const songs=[
-{n:'Jingle Bells',q:.3,b:4,pick:0,ch:'C C C C F C D G C C C C F C G C',m:'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 G5:1 G5:1 F5:1 D5:1 C5:4'},
+{n:'Carol of the Bells',q:.36,b:3,pick:0,ch:'A A A A A G F E A G F E A G F E D A D A E E E E A G F E A',m:'C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 E5:1 D5:.5 E5:.5 C5:1 E5:1 D5:.5 E5:.5 C5:1 E5:1 D5:.5 E5:.5 C5:1 E5:1 D5:.5 E5:.5 C5:1 A5:1 A5:.5 A5:.5 G5:.5 F5:.5 E5:1 E5:.5 E5:.5 D5:.5 C5:.5 D5:1 D5:.5 D5:.5 E5:.5 D5:.5 A4:1 A4:.5 A4:.5 A4:1 E4:.5 F#4:.5 G#4:.5 A4:.5 B4:.5 C5:.5 D5:1 E5:.5 D5:.5 C5:1 E4:.5 F#4:.5 G#4:.5 A4:.5 B4:.5 C5:.5 D5:1 E5:.5 D5:.5 C5:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 C5:1 B4:.5 C5:.5 A4:1 A4:3'},
+{n:'O Holy Night',q:.17,b:8,pick:0,ch:'C C C F C C G G C C C C C F C E E B E E G G C C G G C C A A E E D D A A C G C F C G C C G G C C F F C G C C',m:'E4:8 E4:7 E4:1 G4:7 G4:1 A4:3 A4:1 F4:3 A4:1 C5:8 G4:3 G4:1 E4:3 D4:1 C4:6 E4:1 F4:1 G4:4 F4:3 D4:1 C4:16 E4:8 E4:7 E4:1 G4:7 G4:1 A4:3 A4:1 F4:3 A4:1 C5:8 G4:3 G4:1 F#4:3 E4:1 B3:6 G4:1 A4:1 B4:4 C5:3 B4:1 E4:15 G4:1 G4:4 A4:3 D4:1 G4:7 G4:1 A4:3 G4:1 C5:3 E4:1 A4:4 G4:3 G4:1 G4:4 A4:3 D4:1 G4:7 G4:1 A4:3 G4:1 C5:3 E4:1 G4:8 C5:12 B4:3 A4:1 B4:12 B4:4 D5:8 A4:4 A4:3 A4:1 C5:8 C5:4 C5:4 E5:8 D5:4 G4:4 C5:12 B4:2 A4:2 G4:8 G4:4 A4:3 G4:1 G4:12 C5:4 D5:12 G4:4 E5:12 E5:4 C5:12 B4:4 C5:8 D5:8 C5:16'},
 {n:'Deck the Halls',q:.34,b:4,pick:0,ch:'C C G C C C G C G C G G C C F C',m:'G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2'},
-{n:'We Wish You a Merry Christmas',q:.36,b:3,pick:1,ch:'C F D G C A F C',m:'G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2'}];
+{n:'The First Noel',q:.5,b:3,pick:1,ch:'C C F C F G C C C C F C F G C C C C F C F G C C',m:'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 C5:.5 B4:.5 A4:2 A4:1 G4:3 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:3'}];
 const K={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hz=s=>440*2**((K[s[0]]+(s[1]==='#')+12*(+s.at(-1)-4)-9)/12);
-let ac,out,si=0,mt=0,on=false;
-function bell(f,t,g,len){for(const[k,a]of[[1,1],[2.76,.22],[4,.1]]){const o=ac.createOscillator(),n=ac.createGain();o.frequency.value=f*k;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g*a,t+.008);n.gain.exponentialRampToValueAtTime(.0001,t+len/k**.5);o.connect(n).connect(out);o.start(t);o.stop(t+len+.05)}}
-function play(){const s=songs[si];$('music').textContent='Stop: '+s.n;let t=ac.currentTime+.1;const t0=t+s.pick*s.q;
- for(const x of s.m.split(' ')){const[a,l]=x.split(':');bell(hz(a),t,.22,1.3);t+=l*s.q}
- s.ch.split(' ').forEach((r,i)=>{bell(hz(r+'3'),t0+i*s.b*s.q,.16,1.6);bell(hz(r+'4'),t0+(i*s.b+s.b/2)*s.q,.06,1)});
- mt=setTimeout(()=>{si=(si+1)%3;play()},(t-ac.currentTime+1.2)*1000)}
-$('music').onclick=()=>{if(on){on=false;clearTimeout(mt);out.disconnect();si=(si+1)%3;$('music').textContent='Play carols';return}
- try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=.7;out.connect(ac.destination);on=true;play()}catch{$('music').textContent='No sound here'}};
+/* each carol is mixed into a WAV when the page opens, then played like a normal sound file */
+const RATE=22050,wavs=[];
+function mix(s){const m=[],beats=s.m.split(' ').reduce((a,x)=>a+ +x.split(':')[1],0),out=new Float32Array(Math.ceil((beats*s.q+1.8)*RATE));
+ const bell=(f,t,g,len)=>{for(const[k,a]of[[1,1],[2.76,.22],[4,.1]]){const w=2*Math.PI*f*k/RATE,l=len/k**.5,from=Math.round(t*RATE),n=Math.round(l*RATE),fall=Math.exp(-7.7/n);let e=g*a;
+  for(let i=0;i<n&&from+i<out.length;i++){out[from+i]+=Math.sin(w*i)*e*Math.min(1,i/180);e*=fall}}};
+ let t=.05;const t0=t+s.pick*s.q;for(const x of s.m.split(' ')){const[a,l]=x.split(':');bell(hz(a),t,.34,Math.max(1.3,l*s.q*1.2));t+=l*s.q}
+ s.ch.split(' ').forEach((r,i)=>{bell(hz(r+'3'),t0+i*s.b*s.q,.24,1.6);bell(hz(r+'4'),t0+(i*s.b+s.b/2)*s.q,.1,1)});
+ const v=new DataView(new ArrayBuffer(44+out.length*2)),w=(o,x)=>[...x].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+out.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,RATE,true);v.setUint32(28,RATE*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,out.length*2,true);
+ let top=.01;for(const x of out)top=Math.max(top,Math.abs(x));out.forEach((x,i)=>v.setInt16(44+i*2,x/top*29000,true));return URL.createObjectURL(new Blob([v.buffer],{type:'audio/wav'}))}
+const wav=i=>wavs[i]||(wavs[i]=mix(songs[i]));
+const au=new Audio();let si=0,on=false;au.setAttribute('playsinline','');
+let bad=false;
+function list(){$('songs').innerHTML=songs.map((x,i)=>`<button data-s="${i}" class="${on&&i===si?'now':''}">${x.n}</button>`).join('')+(on?'<button class="stop" data-s="stop">Stop the music</button>':'');
+ $('music').textContent=bad?'Tap to try again':on?songs[si].n:'Pick a carol'}
+const menu=o=>{$('songs').hidden=!o;$('music').setAttribute('aria-expanded',o)};
+function play(){bad=false;au.src=wav(si);list();const p=au.play();if(p)p.catch(e=>{if(e.name==='AbortError')return;on=false;bad=true;list()})}
+au.onended=()=>{si=(si+1)%songs.length;if(on)play()};
+$('music').onclick=()=>menu($('songs').hidden);
+$('songs').onclick=e=>{const k=e.target.dataset.s;if(!k)return;if(k==='stop'){on=false;au.pause();list()}else{si=+k;on=true;play()}menu(false)};
+document.addEventListener('click',e=>{if(!$('bar').contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+list();
+songs.forEach((_,i)=>setTimeout(()=>wav(i),400+i*900));
 }
 </script></body></html>
