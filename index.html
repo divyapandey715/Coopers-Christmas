@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cooper's Christmas Special</title>
+<meta name="claude:search" content="A Christmas gift page for Cooper with four small games: snowy mini golf, Texas Hold'em poker against Santa, mate-in-two chess puzzles, and a driving game about keeping to the speed limit. Each win pours a flavor into a slushie cup, and a full cup opens a note. Plays carols on bells. Raspberry dusk sky, snow and a bright green putting course.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--plum:#4a1140;--berry:#a81e55;--pink:#ff9d9a;--snow:#fff;--ink:#34102d;--red:#d91c3c;--turf:#2c9b57;--blue:#1b86d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,7vw,46px)}p{margin:8px 0 18px;max-width:52ch}
+section{padding:44px max(16px,5vw)}.in{max-width:560px;margin:auto}
+button{font:800 17px Nunito,system-ui,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45}:focus-visible{outline:3px solid #1b86d8;outline-offset:3px}
+.say{min-height:52px;margin:14px 0;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{padding:0;background:linear-gradient(#4a1140,#a81e55 210px,#ff9d9a 390px);color:#fff}
+#top h1{font-size:clamp(40px,11vw,64px);text-align:center;padding:26px 16px 0}
+#top>p{margin:8px auto 0;padding:0 20px;text-align:center;font-weight:700;max-width:36ch}
+#hills{display:block;width:100%;height:120px;margin-bottom:-1px}
+#golf{background:#fff;color:var(--ink);padding:0 16px 34px}
+#course{display:block;width:100%;max-width:440px;margin:auto;border-radius:26px;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:440px;margin:0 auto}
+.row .say{margin:12px 0}
+</style>
+<header id="top">
+<h1>Cooper's Christmas Special</h1>
+<p>Win at golf, poker, chess and legal driving. Each win pours a layer of your slushie.</p>
+<svg id="hills" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="560" cy="34" r="20" fill="#fff1d6"/>
+<path d="M0 80Q140 30 300 72T620 58T800 76V120H0Z" fill="#ffd3d0"/>
+<g id="pines"></g>
+<path d="M0 104Q180 70 400 98T800 92V120H0Z" fill="#fff"/></svg>
+<div id="golf">
+<canvas id="course" tabindex="0" role="img" aria-label="Mini golf hole. Drag back from the ball and let go to putt, or use the arrow keys to aim and Enter to putt."></canvas>
+<div class="row"><div class="say" id="gsay" aria-live="polite">Pull back from the ball, then let go.</div><button id="gre">Restart</button></div>
+</div></header>
+
+<style>
+#poker{background:var(--red);color:#fff}
+.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:6px 0 16px}
+.card{aspect-ratio:5/7;min-height:0;padding:0;border-radius:10px;background:#fff;color:var(--ink);font:400 clamp(21px,6vw,32px)/1.05 "Lilita One",Impact,sans-serif;box-shadow:0 4px 0 #8d0c23;transition:transform .15s}
+.card.r{color:var(--red)}.card.b{background:repeating-linear-gradient(45deg,#2c9b57 0 9px,#fff 9px 14px);border:4px solid #fff}
+.card span{display:block}#poker h3{margin:0;font-size:17px}#acts{display:flex;flex-wrap:wrap;gap:10px}#acts button{background:#fff;color:var(--red);padding:10px 18px}#acts [data-a=fold]{background:#8d0c23;color:#fff}#poker .say{min-height:78px}
+.card.e{background:#b3122e;box-shadow:none;border:2px dashed #ff9aa8}.card.f{display:grid;place-content:center;text-align:center}
+</style>
+<section id="poker"><div class="in"><h2>Beat Santa at poker</h2>
+<p>Texas Hold'em. You each get two cards and share five on the table. Take all of Santa's chips to win.</p>
+<h3 id="sh">Santa</h3><div class="hand" id="santa"></div>
+<h3 id="th">Table</h3><div class="hand" id="table"></div>
+<h3 id="yh">You</h3><div class="hand" id="you"></div>
+<div class="say" id="psay" aria-live="polite"></div><div id="acts"><button data-a="fold">Fold</button><button data-a="call">Check</button><button data-a="bet">Bet 10</button><button data-a="all">All in</button><button data-a="next">Next hand</button></div></div></section>
+
+<style>
+#chess{background:#d8efff}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:8px solid var(--plum);border-radius:14px;overflow:hidden;max-width:480px}
+#board button{aspect-ratio:1;min-height:0;padding:0;border-radius:0;font:400 clamp(28px,9vw,44px)/1 "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;background:#fff;color:#34102d}
+#board .d{background:#7fc0ea}#board .w{color:#fff;-webkit-text-stroke:1.6px #34102d}
+#board .s{background:#ffc93c}#board .t{box-shadow:inset 0 0 0 5px #ffc93c}
+#board button:focus-visible{outline-offset:-4px}
+</style>
+<section id="chess"><div class="in"><h2>Find the checkmate</h2>
+<p>Three mate-in-two puzzles. You're white, and it's your move.</p>
+<div id="board"></div><div class="say" id="csay" aria-live="polite"></div><button id="hint">Show a hint</button></div></section>
+
+<style>
+#drive{background:#ffc93c}#road{display:block;width:100%;border-radius:18px}
+#trip{height:16px;border-radius:8px;background:#fff;margin:14px 0 0;overflow:hidden}#trip i{display:block;height:100%;width:0;background:var(--turf)}
+#pedals{display:grid;grid-template-columns:1fr 2fr;gap:12px}#pedals button{min-height:76px;font-size:20px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#brake{background:var(--ink)}#gas{background:#1d7a42}#pedals .on{transform:translateY(3px);filter:brightness(.85)}
+</style>
+<section id="drive"><div class="in"><h2>Drive the speed limit</h2>
+<p>Yes, this one is about the ticket. Get to my place legally. Stay at the limit or just under it, and watch for new signs.</p>
+<canvas id="road" role="img" aria-label="A red car on a snowy road with a speedometer and a speed limit sign"></canvas>
+<div id="trip"><i id="tripf"></i></div><div class="say" id="dsay" aria-live="polite">Hold the gas to set off.</div>
+<div id="pedals"><button id="brake">Brake</button><button id="gas">Hold for gas</button></div></div></section>
+
+<style>
+#slush{padding-bottom:124px;background:linear-gradient(#a81e55,#4a1140);color:#fff;text-align:center}
+#slush p{margin-inline:auto}#cup{width:min(270px,72vw);display:block;margin:auto}
+.lay{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.4s ease-out}.lay.on{transform:none}
+#note{background:#fff;color:var(--ink);border-radius:20px;padding:26px 24px;margin-top:22px;font-size:20px;text-align:left}
+#note h2{font-size:32px}#note p{margin-bottom:0}
+#bar{position:fixed;inset:auto 0 0;background:#34102d;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+#bar button{background:#fff;color:var(--ink);padding:8px 16px}#bar a{color:#fff;font-weight:800;padding:12px 8px}
+</style>
+<section id="slush"><div class="in"><h2>Your slushie</h2><p id="ssay" aria-live="polite"></p>
+<svg id="cup" viewBox="0 0 240 330" role="img" aria-label="Slushie cup that fills as you win">
+<defs><clipPath id="cp"><path d="M44 100H196L178 306Q176 318 164 318H76Q64 318 62 306Z"/></clipPath></defs>
+<path d="M136 100L160 8L188 2" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M136 100L160 8L188 2" fill="none" stroke="#d91c3c" stroke-width="13" stroke-dasharray="11 11"/>
+<g clip-path="url(#cp)"><path d="M40 96H200V320H40Z" fill="#ffffff38"/>
+<g class="lay" id="l3"><path d="M40 98H200V158H40Z" fill="#ffa726"/></g>
+<g class="lay" id="l2"><path d="M40 154Q80 145 120 154T200 154V212H40Z" fill="#35a7f5"/></g>
+<g class="lay" id="l1"><path d="M40 209Q80 200 120 209T200 209V267H40Z" fill="#ff3b57"/></g>
+<g class="lay" id="l0"><path d="M40 264Q80 255 120 264T200 264V322H40Z" fill="#43c46f"/></g>
+<g id="ice" fill="#fff" opacity=".4"></g><path d="M58 100H78L88 318H70Z" fill="#fff" opacity=".35"/></g>
+<path class="lay" id="dome" d="M48 98Q52 40 96 52Q124 22 148 52Q190 44 192 98Z" fill="#ffc266"/>
+<rect x="36" y="92" width="168" height="15" rx="7" fill="#fff"/></svg>
+<button id="sip" disabled>Take a sip</button>
+<div id="note" hidden><h2>Merry Christmas, Cooper</h2><p>You beat the course, Santa and the chessboard, and you even drove the speed limit, so this slushie is all yours. I'm so grateful for you, and for the way you take care of me. It means more to me than you know. Thank you for being you.</p></div>
+</div></section>
+<div id="bar"><button id="music">Play carols</button><a href="#slush" id="count">Slushie 0 of 4</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random;
+$('pines').innerHTML=[30,82,190,240,330,455,500,640,700,770].map((x,i)=>{const h=44+i*17%30;return `<path d="M${x} ${100-h}l${h*.2} ${h*.4}h-${h*.08}l${h*.2} ${h*.7}h-${h*.64}l${h*.2} -${h*.7}h-${h*.08}Z" fill="#1f7a45"/><path d="M${x} ${100-h}l${h*.2} ${h*.4}q-${h*.2} -${h*.12} -${h*.4} 0Z" fill="#fff"/>`}).join('');
+$('ice').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${48+i*37%146}" cy="${112+i*61%200}" r="${2+i%3}"/>`).join('');
+
+/* slushie */
+let won=[0,0,0,0];try{const s=JSON.parse(localStorage.getItem('cooper-open'));if(Array.isArray(s)&&s.length>2)won=[0,1,2,3].map(i=>s[i]?1:0)}catch{}
+const names=['lime from golf','cherry from poker','blue raspberry from chess','mango from driving'];
+function pour(i){if(i>=0){won[i]=1;try{localStorage.setItem('cooper-open',JSON.stringify(won))}catch{}}
+ won.forEach((w,k)=>$('l'+k).classList.toggle('on',!!w));
+ const n=won.filter(Boolean).length;$('dome').classList.toggle('on',n===4);$('count').textContent=n===4?'Your slushie is ready':`Slushie ${n} of 4`;
+ $('sip').disabled=n<4;$('ssay').textContent=n===4?'All four flavors are in. Take a sip.':'Still to pour: '+names.filter((_,k)=>!won[k]).join(', ')+'.'}
+$('sip').onclick=()=>{$('note').hidden=false;$('note').scrollIntoView({block:'center',behavior:'smooth'})};pour(-1);
+
+/* golf */
+const cv=$('course'),c=cv.getContext('2d'),W=360,H=440,B=8;
+const holes=[
+ {s:[180,375],h:[180,75],g:[[130,205,100,46,'#d91c3c','#fff']],o:[],n:[]},
+ {s:[75,375],h:[285,80],g:[[22,240,190,34,'#1b86d8','#fff'],[190,130,34,60,'#ffc93c','#d91c3c']],o:[[290,250,20]],n:[]},
+ {s:[285,375],h:[80,80],g:[[150,285,188,30,'#ffc93c','#d91c3c'],[22,165,150,30,'#d91c3c','#fff']],o:[[255,205,18],[210,85,18]],n:[[75,240,34]]}];
+let hi=0,b,v,st=0,total=0,drag=null,aim={a:-Math.PI/2,p:.5,k:false},state='play';
+const load=()=>{b=[...holes[hi].s];v=[0,0];st=0;state='play';aim.k=false;drag=null};
+const say=t=>$('gsay').textContent=t;
+function size(){const r=cv.clientWidth||360,d=Math.min(devicePixelRatio||1,3);cv.width=r*d;cv.height=r*d*H/W;c.setTransform(r*d/W,0,0,r*d/W,0,0);draw()}
+const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+function draw(){const L=holes[hi];c.fillStyle='#cfe4f5';c.fillRect(0,0,W,H);
+ c.strokeStyle='#d91c3c';c.lineWidth=12;rr(16,16,W-32,H-32,24);c.stroke();c.strokeStyle='#fff';c.setLineDash([14,14]);c.stroke();c.setLineDash([]);
+ rr(22,22,W-44,H-44,18);c.save();c.clip();for(let i=0;i<11;i++){c.fillStyle=i%2?'#2c9b57':'#34a861';c.fillRect(0,i*40,W,40)}
+ for(const[x,y,r]of L.n){dot(x,y,r,'#fff');dot(x-r*.7,y+r*.4,r*.6,'#fff');dot(x+r*.7,y+r*.3,r*.65,'#fff')}
+ const[hx,hy]=L.h;dot(hx,hy,12,'#0d4a28');
+ for(const[x,y,w,h,f,q]of L.g){c.fillStyle='#1b6d3c';c.fillRect(x+5,y+7,w,h);c.fillStyle=f;c.fillRect(x,y,w,h);c.fillStyle=q;const u=x+w/2,t=y+h/2;c.fillRect(u-5,y,10,h);c.fillRect(x,t-4,w,8);c.beginPath();c.ellipse(u-11,t,12,7,.5,0,7);c.ellipse(u+11,t,12,7,-.5,0,7);c.fill();dot(u,t,5,f)}
+ for(const[x,y,r]of L.o){dot(x+4,y+6,r,'#1b6d3c');dot(x,y,r,'#d91c3c');dot(x-r*.3,y-r*.35,r*.28,'#ff93a0');c.fillStyle='#ffc93c';c.fillRect(x-4,y-r-5,8,7)}
+ const p=pull();if(p){c.strokeStyle='#fff';c.lineWidth=4;c.setLineDash([3,9]);c.lineCap='round';c.beginPath();c.moveTo(...b);c.lineTo(b[0]+Math.cos(p.a)*p.p*130,b[1]+Math.sin(p.a)*p.p*130);c.stroke();c.setLineDash([]);c.lineCap='butt'}
+ if(state!=='in'){dot(b[0]+2,b[1]+3,B,'#1b6d3c');dot(...b,B,'#fff')}
+ c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx,hy-46);c.stroke();c.fillStyle='#d91c3c';c.beginPath();c.moveTo(hx+1,hy-47);c.lineTo(hx+29,hy-37);c.lineTo(hx+1,hy-27);c.fill();c.restore()}
+function pull(){if(drag){const x=b[0]-drag[0],y=b[1]-drag[1],d=Math.hypot(x,y);return d>8?{a:Math.atan2(y,x),p:Math.min(d/120,1)}:null}return aim.k&&state==='play'?aim:null}
+function putt(p){v=[Math.cos(p.a)*p.p*11,Math.sin(p.a)*p.p*11];st++;total++;state='roll';drag=null;aim.k=false;say(`Hole ${hi+1} of 3. Putt ${st}.`);kick()}
+function step(){const L=holes[hi],N=4;for(let k=0;k<N;k++){b[0]+=v[0]/N;b[1]+=v[1]/N;
+  if(b[0]<22+B){b[0]=22+B;v[0]=Math.abs(v[0])*.8}if(b[0]>W-22-B){b[0]=W-22-B;v[0]=-Math.abs(v[0])*.8}
+  if(b[1]<22+B){b[1]=22+B;v[1]=Math.abs(v[1])*.8}if(b[1]>H-22-B){b[1]=H-22-B;v[1]=-Math.abs(v[1])*.8}
+  const hit=(x,y,r)=>{let dx=b[0]-x,dy=b[1]-y,d=Math.hypot(dx,dy)||.01;if(d>=r)return;dx/=d;dy/=d;b[0]=x+dx*r;b[1]=y+dy*r;const q=v[0]*dx+v[1]*dy;if(q<0){v[0]-=1.8*q*dx;v[1]-=1.8*q*dy}};
+  for(const[x,y,w,h]of L.g)hit(Math.max(x,Math.min(b[0],x+w)),Math.max(y,Math.min(b[1],y+h)),B);
+  for(const[x,y,r]of L.o)hit(x,y,r+B);
+  if(Math.hypot(b[0]-L.h[0],b[1]-L.h[1])<12&&Math.hypot(...v)<7.5){sunk();return}}
+ const f=L.n.some(([x,y,r])=>Math.hypot(b[0]-x,b[1]-y)<r)?.93:.98;v[0]*=f;v[1]*=f;if(Math.hypot(...v)<.09){v=[0,0];state='play'}}
+let tmr=0;
+function sunk(){state='in';if(hi<2){say(`In the hole in ${st}! Next one coming up.`);tmr=setTimeout(()=>{hi++;load();say(`Hole ${hi+1} of 3.`);draw()},1300)}else{say(`Course finished in ${total} putts. Lime is poured!`);$('gre').textContent='Play again';pour(0)}}
+let run=0,last=0,acc=0;function kick(){if(!run){run=1;last=performance.now();acc=0;requestAnimationFrame(loop)}}
+function loop(t){acc+=Math.min(t-last,60);last=t;while(acc>=16.6&&state==='roll'){step();acc-=16.6}draw();if(state==='roll')requestAnimationFrame(loop);else run=0}
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.width]};
+const near=e=>{const p=at(e);return state==='play'&&Math.hypot(p[0]-b[0],p[1]-b[1])<62};
+cv.addEventListener('touchstart',e=>{if(near(e.touches[0]))e.preventDefault()},{passive:false});
+cv.onpointerdown=e=>{if(!near(e))return;drag=at(e);try{cv.setPointerCapture(e.pointerId)}catch{}draw()};
+cv.onpointermove=e=>{if(drag){drag=at(e);draw()}};
+cv.onpointerup=()=>{const p=drag&&pull();drag=null;p?putt(p):draw()};cv.onpointercancel=()=>{drag=null;draw()};
+cv.onkeydown=e=>{const k=e.key;if(state!=='play'||!/^Arrow|^Enter$/.test(k))return;e.preventDefault();if(k==='Enter')return aim.k?putt({...aim}):void 0;aim.k=true;if(k==='ArrowLeft')aim.a-=.06;if(k==='ArrowRight')aim.a+=.06;if(k==='ArrowUp')aim.p=Math.min(1,aim.p+.05);if(k==='ArrowDown')aim.p=Math.max(.1,aim.p-.05);draw()};
+$('gre').onclick=()=>{clearTimeout(tmr);hi=0;total=0;load();$('gre').textContent='Restart';say('Hole 1 of 3. Pull back from the ball, then let go.');draw()};
+load();const ro=new ResizeObserver(size);ro.observe(cv);
+
+/* poker */
+const F='23456789TJQKA',S='♠♥♦♣',hn=['high card','a pair','two pair','three of a kind','a straight','a flush','a full house','four of a kind','a straight flush'];
+function rank(h){const r=h.map(x=>x.r).sort((a,b)=>b-a),m={};r.forEach(x=>m[x]=(m[x]||0)+1);
+ const g=Object.entries(m).map(([k,n])=>[n,+k]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]),fl=h.every(x=>x.s===h[0].s);
+ let top=g.length===5?(r[0]-r[4]===4?r[0]:r.join()==='12,3,2,1,0'?3:-1):-1;const sh=g.map(x=>x[0]).join('');
+ const k=top>=0&&fl?8:sh==='41'?7:sh==='32'?6:fl?5:top>=0?4:sh==='311'?3:sh==='221'?2:sh==='2111'?1:0;
+ return[k,...(k===8||k===4?[top]:g.map(x=>x[1]))]}
+const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+const all7=h=>{let m=null;for(let i=0;i<h.length;i++)for(let j=i+1;j<h.length;j++){const r=rank(h.filter((_,k)=>k!==i&&k!==j));if(!m||cmp(r,m)>0)m=r}return m};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const full=()=>{const a=[];for(let s=0;s<4;s++)for(let r=0;r<13;r++)a.push({r,s});return a};
+let deck,me,he,tb,you=50,san=50,pot,owe,over,show,match;
+/* Santa judges only his own cards and the table */
+function odds(){const seen=[...he,...tb],rest=full().filter(x=>!seen.some(y=>y.r===x.r&&y.s===x.s));let w=0;
+ for(let i=0;i<150;i++){const d=shuf([...rest]),t=[...tb,...d.slice(2,7-tb.length)],q=cmp(all7([...he,...t]),all7([d[0],d[1],...t]));w+=q>0?1:q===0?.5:0}return w/150}
+const face=x=>`<span>${F[x.r]==='T'?10:F[x.r]}</span><span>${S[x.s]}\uFE0E</span>`;
+const card=x=>`<div class="card f${x.s===1||x.s===2?' r':''}" role="img" aria-label="${F[x.r]==='T'?10:F[x.r]} of ${['spades','hearts','diamonds','clubs'][x.s]}">${face(x)}</div>`;
+const act=a=>document.querySelector(`#acts [data-a=${a}]`),tell=t=>$('psay').textContent=t;
+function paint(){$('santa').innerHTML=he.map(x=>show?card(x):'<div class="card b" role="img" aria-label="Face-down card"></div>').join('');
+ $('table').innerHTML=Array.from({length:5},(_,i)=>tb[i]?card(tb[i]):'<div class="card e"></div>').join('');$('you').innerHTML=me.map(card).join('');
+ $('sh').textContent=`Santa, ${san} chips`;$('yh').textContent=`You, ${you} chips`;$('th').textContent=`Pot, ${pot} chips`;
+ act('fold').hidden=over||!owe;act('call').hidden=over;act('bet').hidden=act('all').hidden=over||owe>0;act('next').hidden=!over;
+ const m=Math.min(you,san);act('call').textContent=owe?`Call ${owe}`:'Check';act('bet').textContent=`Bet ${Math.min(10,m)}`;act('all').hidden=act('all').hidden||m<=10;act('next').textContent=match?'New match':'Next hand'}
+function deal(){if(match){you=san=50;match=false}deck=shuf(full());me=deck.splice(0,2);he=deck.splice(0,2);tb=[];const a=Math.min(5,you,san);you-=a;san-=a;pot=2*a;owe=0;over=show=false;
+ if(!you||!san)return finish('Everyone is all in.');tell(`You each put in ${a}. Your move.`);paint()}
+function end(w,t){over=true;owe=0;if(w>0)you+=pot;else if(w<0)san+=pot;else{you+=pot/2;san+=pot/2}pot=0;
+ if(!san){match=true;t+=" You took all of Santa's chips! Cherry is poured.";pour(1)}else if(!you){match=true;t+=" Santa has all the chips. Rematch?"}tell(t);paint()}
+function finish(t){while(tb.length<5)tb.push(deck.pop());show=true;const a=all7([...me,...tb]),z=all7([...he,...tb]),q=cmp(a,z);
+ end(q,`${t} You have ${hn[a[0]]}, Santa has ${hn[z[0]]}. ${q>0?'You win the pot.':q<0?'Santa wins the pot.':'You split the pot.'}`.trim())}
+function street(t){if(tb.length===5)return finish(t);if(!you||!san)return finish(t);const n=tb.length?1:3;for(let i=0;i<n;i++)tb.push(deck.pop());
+ tell(`${t} ${n===3?'Here is the flop':tb.length===4?'Here is the turn':'Here is the river'}. You have ${tb.length===3?hn[rank([...me,...tb])[0]]:hn[(tb.length===4?six:all7)([...me,...tb])[0]]}.`);paint()}
+const six=h=>h.map((_,i)=>rank(h.filter((_,k)=>k!==i))).sort(cmp).at(-1);
+$('acts').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='next')return over&&deal();if(over)return;
+ if(a==='fold')return owe&&end(-1,'You fold.');
+ if(owe){if(a!=='call')return;you-=owe;pot+=owe;owe=0;return street('You call.')}
+ const m=Math.min(you,san);
+ if(a==='call'){const o=odds();if(o>.62||R()<.12){owe=Math.min(10,m);san-=owe;pot+=owe;tell(`Santa bets ${owe}. Call or fold?`);return paint()}return street('Santa checks too.')}
+ const x=a==='all'?m:Math.min(10,m);you-=x;pot+=x;
+ if(odds()>x/(pot+x)+.04+R()*.08){san-=x;pot+=x;return street('Santa calls.')}
+ end(1,'Santa folds. You win the pot.')};
+deal();
+
+/* chess */
+const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},white=p=>p&&p<'a';
+const fen=f=>f.split('/').flatMap(r=>[...r].flatMap(x=>+x?Array(+x).fill(''):[x]));
+const DI=[[1,1],[1,-1],[-1,1],[-1,-1]],OR=[[1,0],[-1,0],[0,1],[0,-1]],KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+function raw(d,w){const m=[];d.forEach((p,i)=>{if(!p||white(p)!==w)return;const y=i>>3,x=i&7,t=p.toLowerCase(),go=(dy,dx,far)=>{let a=y+dy,b=x+dx;while(a>=0&&a<8&&b>=0&&b<8){const q=d[a*8+b];if(q&&white(q)===w)break;m.push([i,a*8+b]);if(q||!far)break;a+=dy;b+=dx}};
+ if(t==='p'){const s=w?-1:1,a=y+s;if(a<0||a>7)return;if(!d[a*8+x]){m.push([i,a*8+x]);if(y===(w?6:1)&&!d[(a+s)*8+x])m.push([i,(a+s)*8+x])}for(const b of[x-1,x+1])if(b>=0&&b<8&&d[a*8+b]&&white(d[a*8+b])!==w)m.push([i,a*8+b])}
+ else for(const[a,b]of t==='n'?KN:t==='b'?DI:t==='r'?OR:[...DI,...OR])go(a,b,'qrb'.includes(t))});return m}
+const mv=(d,[a,b])=>{d=[...d];let p=d[a];if(p==='P'&&b<8)p='Q';if(p==='p'&&b>55)p='q';d[b]=p;d[a]='';return d};
+const chk=(d,w)=>{const k=d.indexOf(w?'K':'k');return raw(d,!w).some(m=>m[1]===k)};
+const legal=(d,w)=>raw(d,w).filter(m=>!chk(mv(d,m),w)),mate=(d,w)=>chk(d,w)&&!legal(d,w).length;
+const mate1=d=>legal(d,true).find(m=>mate(mv(d,m),false));
+const forced=d=>{const r=legal(d,false);return r.length>0&&r.every(m=>mate1(mv(d,m)))};
+const best=(d,n)=>n===1?mate1(d):legal(d,true).find(m=>forced(mv(d,m)));
+const Z=[['r4r1k/ppq1Nppp/2p5/7Q/8/3R4/PPP2PPP/6K1',2],['2kr3r/pp1n1ppp/2p5/8/5B1q/3B1Q2/PPP2PPP/2K5',2],['r4r1k/6pp/p6N/1p6/2Q5/8/1q3PPP/6K1',2]];
+let zi=0,d,left,sel=-1,busy=false,tip=-1;const nm={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+const ask=()=>$('csay').textContent=`Puzzle ${zi+1} of 3. Checkmate in ${left===1?'one move':'two moves'}.`;
+function set(){d=fen(Z[zi][0]);left=Z[zi][1];sel=tip=-1;busy=false;$('hint').textContent='Show a hint';ask();brd()}
+function brd(){const T=sel>=0?legal(d,true).filter(m=>m[0]===sel).map(m=>m[1]):[];
+ $('board').innerHTML=d.map((p,i)=>`<button data-i="${i}" aria-label="${'abcdefgh'[i&7]}${8-(i>>3)}${p?(white(p)?' white ':' black ')+nm[p.toLowerCase()]:''}" class="${((i>>3)+i)&1?'d':''} ${white(p)?'w':''} ${i===sel||i===tip?'s':''} ${T.includes(i)?'t':''}">${p?G[p.toLowerCase()]+'\uFE0E':''}</button>`).join('')}
+$('board').onclick=e=>{const t=e.target.closest('button');if(!t||busy)return;const i=+t.dataset.i;tip=-1;
+ if(sel>=0&&legal(d,true).some(m=>m[0]===sel&&m[1]===i)){d=mv(d,[sel,i]);sel=-1;busy=true;brd();
+  if(mate(d,false)){if(zi<2){$('csay').textContent='Checkmate! Next puzzle coming up.';setTimeout(()=>{zi++;set()},1500)}else{$('csay').textContent='Checkmate, all three solved. Blue raspberry is poured!';$('hint').textContent='Play again';pour(2)}}
+  else if(left===2&&forced(d)){$('csay').textContent='Good move. Black has to answer.';setTimeout(()=>{d=mv(d,legal(d,false)[0]);left=1;busy=false;brd();$('csay').textContent='Now finish it.'},900)}
+  else{$('csay').textContent="That lets black escape. Try again.";setTimeout(set,1500)}return}
+ sel=white(d[i])?i:-1;brd()};
+$('hint').onclick=()=>{if($('hint').textContent==='Play again'){zi=0;return set()}if(busy)return;const m=best(d,left);if(m){sel=-1;tip=m[0];brd();$('csay').textContent=`Try the ${nm[d[m[0]].toLowerCase()]}.`}};
+set();
+
+/* driving */
+const rc=$('road'),q=rc.getContext('2d'),lims=[60,45,70,35,60],LEG=5;
+let sp=0,dist=0,heat=0,trip=0,leg=0,grace=0,gas=false,brk=false,mode='idle',rolling=false,lt=0;
+const dsay=t=>{if($('dsay').textContent!==t)$('dsay').textContent=t};
+const box=(x,y,w,h,f,r=0)=>{q.fillStyle=f;q.beginPath();r&&q.roundRect?q.roundRect(x,y,w,h,r):q.rect(x,y,w,h);q.fill()},orb=(x,y,r,f)=>{q.fillStyle=f;q.beginPath();q.arc(x,y,r,0,7);q.fill()};
+function auto(x,f,cop){box(x+20,150,48,22,f,9);box(x+26,154,17,13,'#d8efff',3);box(x+46,154,16,13,'#d8efff',3);box(x,166,92,20,f,8);if(cop)box(x+30,166,32,20,'#34102d');
+ for(const w of[20,72]){orb(x+w,187,9,'#34102d');orb(x+w,187,4,'#fff')}box(x+86,170,7,6,'#fff1d6',2);
+ if(cop){const a=Math.floor(performance.now()/400)%2;box(x+34,143,10,7,a?'#d91c3c':'#7a1027',2);box(x+45,143,10,7,a?'#123e73':'#1b86d8',2)}else{box(x+24,144,38,5,'#ffc93c',2);box(x+40,138,6,12,'#2c9b57')}}
+function scene(){const L=lims[Math.min(leg,4)];q.fillStyle='#a81e55';q.fillRect(0,0,360,220);q.fillStyle='#ff9d9a';q.beginPath();q.moveTo(0,150);for(let x=0;x<=360;x+=12)q.lineTo(x,104+Math.sin((x+dist*.15)/50)*16);q.lineTo(360,150);q.fill();
+ q.fillStyle='#fff';q.fillRect(0,132,360,40);for(let i=0;i<6;i++){const x=((i*80-dist*.6)%480+480)%480-50;q.fillStyle='#1f7a45';q.beginPath();q.moveTo(x,88);q.lineTo(x+18,140);q.lineTo(x-18,140);q.fill();q.fillStyle='#fff';q.beginPath();q.moveTo(x,88);q.lineTo(x+6,106);q.lineTo(x-6,106);q.fill()}
+ box(0,166,360,54,'#4b4250');for(let i=0;i<8;i++)box(((i*56-dist)%448+448)%448-50,203,30,5,'#ffc93c');
+ if(heat>.05||mode==='ticket')auto(mode==='ticket'?30:-95+heat*120,'#fff',true);auto(145,'#d91c3c');
+ q.textAlign='center';box(284,14,62,78,'#34102d',8);box(287,17,56,72,'#fff',6);q.fillStyle='#34102d';q.font='800 12px Nunito,sans-serif';q.fillText('SPEED',315,33);q.fillText('LIMIT',315,46);q.font='32px "Lilita One",Impact,sans-serif';q.fillText(L,315,78);
+ const v=Math.round(sp);box(14,14,98,78,'#34102d',14);q.fillStyle=v>L?'#ff8a8f':v>=L-12?'#7ff0a5':'#fff';q.font='42px "Lilita One",Impact,sans-serif';q.fillText(v,63,58);q.fillStyle='#fff';q.font='800 14px Nunito,sans-serif';q.fillText('mph',63,79)}
+function fit(){const w=rc.clientWidth||360,k=Math.min(devicePixelRatio||1,3)*w/360;rc.width=360*k;rc.height=220*k;q.setTransform(k,0,0,k,0,0);scene()}
+function fresh(){sp=dist=heat=trip=leg=grace=0;mode='go';$('tripf').style.width='0'}
+function ticket(){const v=Math.round(sp),L=lims[leg];mode='ticket';sp=0;gas=brk=false;pedal();$('gas').textContent='Try again';dsay(v>=96?`Pulled over! ${v} in a ${L}. We've been over this, Cooper.`:`Pulled over! ${v} in a ${L}. At least it wasn't 96.`)}
+function tick(t){const L=lims[leg];sp=Math.max(0,sp+(brk?-48:gas?26:-13)*t);dist+=sp*t*3.2;grace=Math.max(0,grace-t);
+ if(sp>=96)return ticket();
+ if(sp>L+1&&!grace){heat+=t/1.6;dsay('Too fast! Ease off, there are lights behind you.');if(heat>=1)return ticket()}
+ else{heat=Math.max(0,heat-t/1.2);if(sp>L)dsay(`New limit: ${L}. Slow down.`);else if(sp>=L-12){trip+=t;dsay('Perfectly legal. Look at you.')}else dsay(`Bit slow. The limit is ${L}.`)}
+ $('tripf').style.width=Math.min(100,trip/(LEG*5)*100)+'%';
+ const n=Math.floor(trip/LEG);if(n>=5){mode='won';gas=brk=false;pedal();sp=0;heat=0;$('gas').textContent='Drive again';dsay('You made it, with no ticket! Mango is poured.');pour(3)}else if(n>leg){leg=n;grace=3}}
+function roll(t){const x=Math.min((t-lt)/1000,.05);lt=t;if(mode==='go')tick(x);scene();if(mode==='go'&&(sp>0||gas)||mode==='ticket')requestAnimationFrame(roll);else rolling=false}
+const pedal=()=>{$('gas').classList.toggle('on',gas);$('brake').classList.toggle('on',brk)};
+function press(g){if(mode!=='go'){if(!g)return;fresh();$('gas').textContent='Hold for gas'}g?gas=true:brk=true;pedal();if(!rolling){rolling=true;lt=performance.now();requestAnimationFrame(roll)}}
+const lift=()=>{gas=brk=false;pedal()};
+for(const[id,g]of[['gas',true],['brake',false]]){const e=$(id);e.onpointerdown=()=>press(g);e.oncontextmenu=x=>x.preventDefault();e.onkeydown=x=>{if((x.key===' '||x.key==='Enter')){x.preventDefault();if(!x.repeat)press(g)}};e.onkeyup=e.onblur=()=>{g?gas=false:brk=false;pedal()}}
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+const rd=new ResizeObserver(fit);rd.observe(rc);document.fonts?.ready.then(()=>scene());
+
+/* carols: note+octave:beats */
+const songs=[
+{n:'Jingle Bells',q:.3,b:4,pick:0,ch:'C C C C F C D G C C C C F C G C',m:'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 G5:1 G5:1 F5:1 D5:1 C5:4'},
+{n:'Deck the Halls',q:.34,b:4,pick:0,ch:'C C G C C C G C G C G G C C F C',m:'G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 D5:1.5 E5:.5 F5:1 D5:1 E5:1.5 F5:.5 G5:1 D5:1 E5:.5 F#5:.5 G5:1 A5:.5 B5:.5 C6:1 B5:1 A5:1 G5:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 A5:.5 A5:.5 A5:.5 A5:.5 G5:1.5 F5:.5 E5:1 D5:1 C5:2'},
+{n:'We Wish You a Merry Christmas',q:.36,b:3,pick:1,ch:'C F D G C A F C',m:'G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2'}];
+const K={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hz=s=>440*2**((K[s[0]]+(s[1]==='#')+12*(+s.at(-1)-4)-9)/12);
+let ac,out,si=0,mt=0,on=false;
+function bell(f,t,g,len){for(const[k,a]of[[1,1],[2.76,.22],[4,.1]]){const o=ac.createOscillator(),n=ac.createGain();o.frequency.value=f*k;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g*a,t+.008);n.gain.exponentialRampToValueAtTime(.0001,t+len/k**.5);o.connect(n).connect(out);o.start(t);o.stop(t+len+.05)}}
+function play(){const s=songs[si];$('music').textContent='Stop: '+s.n;let t=ac.currentTime+.1;const t0=t+s.pick*s.q;
+ for(const x of s.m.split(' ')){const[a,l]=x.split(':');bell(hz(a),t,.22,1.3);t+=l*s.q}
+ s.ch.split(' ').forEach((r,i)=>{bell(hz(r+'3'),t0+i*s.b*s.q,.16,1.6);bell(hz(r+'4'),t0+(i*s.b+s.b/2)*s.q,.06,1)});
+ mt=setTimeout(()=>{si=(si+1)%3;play()},(t-ac.currentTime+1.2)*1000)}
+$('music').onclick=()=>{if(on){on=false;clearTimeout(mt);out.disconnect();si=(si+1)%3;$('music').textContent='Play carols';return}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});out=ac.createGain();out.gain.value=.7;out.connect(ac.destination);on=true;play()}catch{$('music').textContent='No sound here'}};
+}
+</script></body></html>
